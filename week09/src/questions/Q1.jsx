@@ -20,7 +20,15 @@ export default function Q1() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+                <p>
+          To rebuild my LoginForm.jsx for mobile, a View would replace the form element
+          and hold the fields. A TextInput would replace each input and take the typing,
+          and a Button would replace the button element.
+        </p>
+        <p>
+          React Native has no onSubmit, so the button's onPress would run handleSubmit
+          instead. The useState and fetch code would mostly stay the same.
+        </p>
       </div>
     </div>
   )
