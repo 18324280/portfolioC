@@ -33,7 +33,23 @@ export default function Q4() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+               <pre><code>{`import { FlatList, View, Text } from 'react-native'
+
+export default function ReviewList({ reviews }) {
+  return (
+    <FlatList
+      data={reviews}
+      keyExtractor={(item) => item.id.toString()}
+      renderItem={({ item }) => (
+        <View>
+          <Text>{item.productTitle}</Text>
+          <Text>{item.reviewText}</Text>
+          <Text>Rating: {item.rating}/5</Text>
+        </View>
+      )}
+    />
+  )
+}`}</code></pre>
       </div>
     </div>
   )
