@@ -20,7 +20,20 @@ async function saveToken(token) {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+                <p>
+          The problem is that AsyncStorage does not encrypt what it saves, so the JWT is
+          stored as plain text. On a rooted or jailbroken phone, an attacker or malware
+          could read the token and use it to access the user's account.
+        </p>
+        <p>
+          The token should be saved with SecureStore instead, using
+          SecureStore.setItemAsync('jwt', token).
+        </p>
+        <p>
+          This is more secure on both platforms. On iOS, SecureStore saves the token in the
+          Keychain, which is Apple's secure storage. On Android, the token is encrypted
+          using the Keystore system, so it is not saved as readable text.
+        </p>
       </div>
     </div>
   )
