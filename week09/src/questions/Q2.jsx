@@ -21,7 +21,20 @@ export default function Q2() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+                <p>
+          sessionStorage and localStorage are provided by the web browser. A React Native
+          app does not run in a browser, so they are not available. The library that
+          replaces them is AsyncStorage.
+        </p>
+        <p>
+          The difference is that AsyncStorage saves data unencrypted, so it suits things
+          that are not sensitive, like a theme setting. SecureStore encrypts the data
+          before saving it on the device.
+        </p>
+        <p>
+          I would use SecureStore for the JWT, because anyone who gets the token could use
+          it to act as that user.
+        </p>
       </div>
     </div>
   )
