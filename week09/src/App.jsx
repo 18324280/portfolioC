@@ -11,6 +11,17 @@ export default function App() {
   return (
     <div className="app">
       <h1>React Native Reflection</h1>
+      <nav>
+        {[1, 2, 3, 4, 5].map((number) => (
+          <button
+            key={number}
+            className={activeQuestion === number ? 'active' : ''}
+            onClick={() => setActiveQuestion(number)}
+          >
+            Q{number}
+          </button>
+        ))}
+      </nav>
       {activeQuestion === 1 && <Q1 />}
       {activeQuestion === 2 && <Q2 />}
       {activeQuestion === 3 && <Q3 />}
