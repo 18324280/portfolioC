@@ -87,7 +87,12 @@ app.post('/api/reviews', authenticate, async (req, res) => {
   })
   res.json(review)
 })
-
+// IDOR exploration
+// 1. What is the vulnerability? The route checks that the user is logged in, but it doesn't check that the review belongs to them.
+// 2. Who could be affected, and how? Anyone who has posted a review, because another logged-in user can change the ID in the URL and read it.
+// 3. What check would fix it?
+//    if (review.userId !== req.user.id) return res.status(403).json({ error: 'Forbidden' })
+//
 // GET /api/reviews/:id — returns a single review by ID
 app.get('/api/reviews/:id', authenticate, async (req, res) => {
   const review = await prisma.review.findUnique({
