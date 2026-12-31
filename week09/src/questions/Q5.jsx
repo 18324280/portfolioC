@@ -28,7 +28,23 @@ export default function Q5() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+                <pre><code>{`import { View, Text, StyleSheet } from 'react-native'
+
+export default function ReviewCard({ productTitle, reviewText, rating }) {
+  return (
+    <View style={styles.card}>
+      <Text style={styles.cardTitle}>{productTitle}</Text>
+      <Text>{reviewText}</Text>
+      <Text style={styles.rating}>Rating: {rating}/5</Text>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  card: { backgroundColor: 'white', padding: 16, borderRadius: 8 },
+  cardTitle: { fontSize: 16, fontWeight: 'bold' },
+  rating: { fontSize: 13, color: '#888' },
+})`}</code></pre>
       </div>
     </div>
   )
